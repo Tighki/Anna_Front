@@ -4,7 +4,7 @@ import axios from 'axios';
 const API_BASE_URL =
   process.env.REACT_APP_API_URL != null && process.env.REACT_APP_API_URL !== ''
     ? process.env.REACT_APP_API_URL
-    : 'http://localhost:8000/api';
+    : 'http://192.168.1.182:6000/api';
 
 // Создание экземпляра axios с базовой конфигурацией
 const api = axios.create({
