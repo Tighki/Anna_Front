@@ -1,4 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { authAPI } from '../api/api';
 
 const AuthContext = createContext();
@@ -52,7 +53,8 @@ export const AuthProvider = ({ children }) => {
       
       localStorage.setItem('token', access_token);
       localStorage.setItem('user', JSON.stringify(userData));
-      setUser(userData);
+      // Обновляем state синхронно, чтобы после navigate('/dashboard') PrivateRoute уже видел user
+      flushSync(() => setUser(userData));
       
       return { success: true };
     } catch (error) {
@@ -70,7 +72,7 @@ export const AuthProvider = ({ children }) => {
       
       localStorage.setItem('token', access_token);
       localStorage.setItem('user', JSON.stringify(newUser));
-      setUser(newUser);
+      flushSync(() => setUser(newUser));
       
       return { success: true };
     } catch (error) {
