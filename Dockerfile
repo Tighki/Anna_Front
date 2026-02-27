@@ -21,12 +21,9 @@ WORKDIR /app
 RUN npm install -g serve
 
 COPY --from=builder /app/build ./build
-COPY docker-entrypoint.sh /docker-entrypoint.sh
-RUN chmod +x /docker-entrypoint.sh
 
 ENV PORT=4000
 EXPOSE 4000
 
-# При старте: entrypoint генерирует build/config.js из ENV, затем serve
-ENTRYPOINT ["/docker-entrypoint.sh"]
-CMD ["sh", "-c", "serve -s build -l ${PORT:-4000}"]
+# При старте: генерируем config.js из ENV, затем запускаем serve
+CMD sh -c 'echo "window.__ENV__={API_URL:\"${API_URL:-}\"}" > /app/build/config.js && echo "Runtime config: API_URL=${API_URL:-not set}" && serve -s build -l ${PORT:-4000}'
