@@ -1,10 +1,17 @@
 import axios from 'axios';
 
-// При сборке в Docker задайте REACT_APP_API_URL (URL бэкенда, например https://api.example.com/api)
-const API_BASE_URL =
-  process.env.REACT_APP_API_URL != null && process.env.REACT_APP_API_URL !== ''
-    ? process.env.REACT_APP_API_URL
-    : 'http://192.168.1.182:5000/api';
+// URL API: берётся из window.__ENV__.API_URL (задаётся в Dokploy Environment Settings)
+// Если пусто — fallback на /api (тот же хост) или localhost для разработки
+function getApiUrl() {
+  const envUrl = typeof window !== 'undefined' && window.__ENV__ && window.__ENV__.API_URL;
+  if (envUrl && envUrl.trim() !== '') return envUrl.trim();
+  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+    return window.location.origin + '/api';
+  }
+  return 'http://localhost:8000/api';
+}
+
+const API_BASE_URL = getApiUrl();
 
 // Создание экземпляра axios с базовой конфигурацией
 const api = axios.create({
