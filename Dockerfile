@@ -25,8 +25,8 @@ RUN npm install -g serve
 
 COPY --from=builder /app/build ./build
 
-ENV PORT=3000
-EXPOSE 3000
+ENV PORT=4000
+EXPOSE 4000
 
 # serve -s: SPA fallback (все маршруты → index.html)
-CMD ["sh", "-c", "serve -s build -l ${PORT:-3000}"]
+CMD ["sh", "-c", "serve -s build -l ${PORT:-4000}"]
