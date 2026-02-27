@@ -95,7 +95,7 @@ const Login = () => {
             <div className="test-account-item">
               <span className="test-role">
                 <svg className="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M22 10v6M2 10v6M6 10V5a1 1 0 0 1 1h10a1 1 0 0 1 1v5M6 14H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2" />
+                  <path d="M22 10v6M2 10v6M6 10V5a1 1 0 0 1 1 0h10a1 1 0 0 1 1 0v5M6 14H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2" />
                   <path d="M10 6v4M14 6v4" strokeWidth="1.5" />
                 </svg>
                 Учитель
